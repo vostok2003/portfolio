@@ -248,6 +248,14 @@ body{
   .core-rings .ring-2{width:420px;height:420px}
 }
 
+/* Mobile-specific hero threads fallback */
+@media(max-width:900px){
+  .hero-threads{display:none}
+  .hero-threads-mobile{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:88%;height:auto;opacity:0.95;pointer-events:none}
+  .hero-threads-mobile svg{width:100%;height:auto}
+  .floating-blob{display:block;opacity:0.7}
+}
+
 @media(max-width:660px){
   .central-core-shell{padding:40px 12px}
   .core-wrap{height:520px}

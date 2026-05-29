@@ -12,10 +12,20 @@ const LINES = [
 export default function Hero(){
   const [index, setIndex] = useState(0)
   const [threadsActive, setThreadsActive] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
 
   useEffect(()=>{
     const t = setInterval(()=> setIndex(i=> (i+1)%LINES.length), 2500)
     return ()=> clearInterval(t)
+  },[])
+
+  useEffect(()=>{
+    function check(){
+      setIsMobile(window.innerWidth <= 900)
+    }
+    check()
+    window.addEventListener('resize', check)
+    return ()=> window.removeEventListener('resize', check)
   },[])
 
   const textMotion = {
@@ -56,9 +66,10 @@ export default function Hero(){
 
       <div className="hero-bg">
         <motion.div className="floating-blob" animate={{ scale: [1,1.12,1], x: [0,30,0], y: [0,-20,0] }} transition={{ duration: 18, repeat: Infinity, ease: 'linear' }} />
-
-        <svg className={`hero-threads ${threadsActive? 'active':''}`} viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" aria-hidden
-          onMouseEnter={()=> setThreadsActive(true)} onMouseMove={()=> setThreadsActive(true)} onMouseLeave={()=> setThreadsActive(false)}>
+        {/* render heavy threads only on desktop */}
+        {!isMobile ? (
+          <svg className={`hero-threads ${threadsActive? 'active':''}`} viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" aria-hidden
+            onMouseEnter={()=> setThreadsActive(true)} onMouseMove={()=> setThreadsActive(true)} onMouseLeave={()=> setThreadsActive(false)}>
           <defs>
             <linearGradient id="g1" x1="0" x2="1">
               <stop offset="0%" stopColor="#C26C49" stopOpacity="0.22" />
@@ -103,6 +114,22 @@ export default function Hero(){
             </g>
           </g>
         </svg>
+          </svg>
+        ) : (
+          <div className="hero-threads-mobile" aria-hidden>
+            <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="m1" x1="0" x2="1">
+                  <stop offset="0%" stopColor="#C26C49" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#BD8869" stopOpacity="0.06" />
+                </linearGradient>
+              </defs>
+              <g fill="none">
+                <path d="M0 28 C140 0, 260 40, 420 28 C520 18, 600 36, 600 36" stroke="url(#m1)" strokeWidth="8" strokeLinecap="round" strokeOpacity="0.9" />
+              </g>
+            </svg>
+          </div>
+        )}
       </div>
 
       <div className="hero-scroll-indicator">
