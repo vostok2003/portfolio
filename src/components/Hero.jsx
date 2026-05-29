@@ -114,7 +114,6 @@ export default function Hero(){
             </g>
           </g>
         </svg>
-          </svg>
         ) : (
           <div className="hero-threads-mobile" aria-hidden>
             <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
